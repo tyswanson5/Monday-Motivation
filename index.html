@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monday Motivation Text App V5</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#6f6d67;--color-text-inverse:#f9f8f4;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;--color-gold:#d19900;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;--shadow-sm:0 1px 2px oklch(0.2 0.01 80 / 0.06);--shadow-md:0 4px 12px oklch(0.2 0.01 80 / 0.08);--font-display:'Zodiak',Georgia,serif;--font-body:'General Sans',Inter,sans-serif;--transition:180ms cubic-bezier(0.16,1,0.3,1)}
+    [data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-border:#393836;--color-text:#cdccca;--color-text-muted:#9a9894;--color-text-inverse:#2b2a28;--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#313b3b;--color-gold:#e8af34;--shadow-sm:0 1px 2px oklch(0 0 0 / 0.2);--shadow-md:0 4px 12px oklch(0 0 0 / 0.3)}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)} button,input,select,textarea{font:inherit;color:inherit} button{border:none;background:none;cursor:pointer} a{color:inherit} :focus-visible{outline:2px solid var(--color-primary);outline-offset:3px;border-radius:.375rem}
+    .app{max-width:1240px;margin:0 auto;padding:var(--space-4)} .topbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-4) 0} .brand{display:flex;align-items:center;gap:var(--space-3)} .brand svg{width:42px;height:42px;color:var(--color-primary)} .brand-title{font-family:var(--font-display);font-size:var(--text-lg);line-height:1}.brand-sub{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted)} .theme-toggle{min-width:44px;min-height:44px;padding:var(--space-2);border-radius:var(--radius-full);background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h / 0.12);box-shadow:var(--shadow-sm)}
+    .hero,.content,.bottom-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--space-6)} .panel{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h / 0.12);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)} .hero-copy,.section,.stats{padding:clamp(var(--space-4),4vw,var(--space-8))} .hero-copy{background:linear-gradient(180deg,color-mix(in oklab,var(--color-primary) 4%,var(--color-surface)),var(--color-surface))}
+    .eyebrow,.tag,.badge{display:inline-flex;width:fit-content;padding:var(--space-1) var(--space-3);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase}.eyebrow,.tag{background:var(--color-primary-highlight);color:var(--color-primary)} .badge{background:color-mix(in oklab,var(--color-gold) 12%,var(--color-surface));color:color-mix(in oklab,var(--color-gold) 72%,var(--color-text))}
+    h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.05;max-width:12ch;margin:var(--space-4) 0} h2{font-family:var(--font-display);font-size:var(--text-xl);margin-bottom:var(--space-2)} .subtext,.muted{color:var(--color-text-muted)} .actions,.toolbar,.suggestions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+    .btn{min-height:44px;padding:var(--space-3) var(--space-4);border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:600;transition:all var(--transition)} .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)} .btn-primary:hover{background:var(--color-primary-hover)} .btn-secondary{border:1px solid oklch(from var(--color-text) l c h / 0.14)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-3);margin-top:var(--space-4)} .stat,.idea,.text-card,.preview,.tip,.video-card,.guardrail{padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid oklch(from var(--color-text) l c h / 0.08)} .stat .label{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);margin-bottom:var(--space-2)} .stat .value{font-size:var(--text-lg);font-weight:700;line-height:1.2}
+    .list,.video-list{display:grid;gap:var(--space-3);margin-top:var(--space-4)} .idea-title,.text-title,.video-title{font-size:var(--text-lg);font-weight:700;line-height:1.2;margin:var(--space-2) 0} .idea-meta,.video-meta{display:flex;flex-wrap:wrap;gap:var(--space-3);font-size:var(--text-sm);color:var(--color-text-muted)} .toolbar,.suggestions{margin-top:var(--space-4)} select,input{min-height:44px;background:var(--color-surface-2);border:1px solid oklch(from var(--color-text) l c h / 0.12);padding:var(--space-3);border-radius:var(--radius-md)} .suggestions select{min-width:220px}
+    .text-card{display:grid;gap:var(--space-3)} .text-card[aria-pressed="true"]{outline:2px solid var(--color-primary);background:color-mix(in oklab,var(--color-primary) 6%,var(--color-surface-2))} .preview textarea{width:100%;min-height:260px;border:none;background:transparent;resize:vertical;line-height:1.7;margin-top:var(--space-3)} .tips{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3);margin-top:var(--space-4)} .tip strong,.guardrail strong{display:block;margin-bottom:var(--space-2)} .video-card a{font-weight:600;text-decoration:none;border-bottom:1px solid transparent;transition:border-color var(--transition)} .video-card a:hover{border-color:currentColor}
+    .footer-note{padding:var(--space-5) 0;color:var(--color-text-muted);font-size:var(--text-sm)} @media (max-width:920px){.hero,.content,.bottom-grid{grid-template-columns:1fr}.grid-2,.tips{grid-template-columns:1fr 1fr}} @media (max-width:640px){.grid-2,.tips{grid-template-columns:1fr}.app{padding:var(--space-3)}h1{max-width:10ch}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="16" stroke="currentColor" stroke-width="4"/><path d="M18 40L28 24L37 34L46 20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="20" r="4" fill="currentColor"/></svg>
+        <div><div class="brand-title">Monday Motivation Text App</div><div class="brand-sub">Smith Real Estate Group</div></div>
+      </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme"></button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy panel">
+        <div class="eyebrow">Smarter video matching</div>
+        <h1>Pair each message with a more creative motivational video.</h1>
+        <p class="muted">This version broadens the video recommendations beyond familiar real estate coaches and instead matches the emotional message behind the text, such as resilience, courage, leadership, perseverance, curiosity, and mental toughness.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" id="generateBtn">Generate 5 texts</button>
+          <button class="btn btn-secondary" type="button" id="copyBtn">Copy selected text</button>
+        </div>
+      </div>
+      <aside class="stats panel">
+        <div class="suggestions">
+          <select id="tonePreset" aria-label="Tone range preset">
+            <option value="soft-strong">Tone range: Soft to strong</option>
+            <option value="warm-confident">Tone range: Warm to confident</option>
+            <option value="steady-bold">Tone range: Steady to bold</option>
+            <option value="encouraging-driven">Tone range: Encouraging to driven</option>
+          </select>
+          <select id="bestUsePreset" aria-label="Best use preset">
+            <option value="monday-kickoff">Best use: Monday kickoff text</option>
+            <option value="midweek-reset">Best use: Midweek reset</option>
+            <option value="listing-push">Best use: Listing push</option>
+            <option value="prospecting-focus">Best use: Prospecting focus</option>
+            <option value="mindset-boost">Best use: Mindset boost</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <div class="stat"><div class="label">Video style</div><div class="value">Message-led</div></div>
+          <div class="stat"><div class="label">Options</div><div class="value">5</div></div>
+          <div class="stat"><div class="label">Tone range</div><div class="value" id="toneRangeValue">Soft → Strong</div></div>
+          <div class="stat"><div class="label">Best use</div><div class="value" id="bestUseValue">Monday kickoff</div></div>
+        </div>
+        <div class="guardrail" style="margin-top: var(--space-4);">
+          <strong>Creative matching</strong>
+          The app now recommends videos by emotional theme, not just by celebrity coach name, so the pairing feels fresher and more aligned with each message.
+        </div>
+      </aside>
+    </section>
+
+    <main class="content">
+      <section class="panel section">
+        <h2>Suggested text styles</h2>
+        <p class="subtext">These suggestions help you match the message to the team’s energy and the week’s goal.</p>
+        <div class="list" id="ideaList"></div>
+      </section>
+
+      <section class="panel section">
+        <h2>Text generator</h2>
+        <p class="subtext">Choose the tone and focus, then generate five richer messages with more uniqueness, more substance, and more emotional lift.</p>
+        <div class="toolbar">
+          <select id="toneSelect" aria-label="Tone selection">
+            <option value="balanced">Balanced</option>
+            <option value="nurturing">Soft and nurturing</option>
+            <option value="confident">Confident and upbeat</option>
+            <option value="strong">Strong motivator</option>
+          </select>
+          <select id="focusSelect" aria-label="Business focus">
+            <option value="prospecting">Prospecting</option>
+            <option value="listings">Listings</option>
+            <option value="service">Client service</option>
+            <option value="discipline">Consistency</option>
+          </select>
+          <input id="teamName" aria-label="Team name" type="text" value="Smith Real Estate Group" />
+        </div>
+        <div class="list" id="textList"></div>
+        <div class="preview" aria-live="polite" style="margin-top: var(--space-4);">
+          <div class="tag">Text preview</div>
+          <textarea id="textPreview" readonly></textarea>
+        </div>
+      </section>
+    </main>
+
+    <section class="bottom-grid" style="margin-top: var(--space-6);">
+      <section class="panel section">
+        <h2>Suggested YouTube videos</h2>
+        <p class="subtext">These suggestions now align with the emotional point of the message, such as resilience, courage under pressure, leadership, curiosity, or perseverance.</p>
+        <div class="video-list" id="videoList"></div>
+      </section>
+      <section class="panel section">
+        <h2>Texting guidance</h2>
+        <p class="subtext">This version intentionally chooses broader motivational content when it better fits the heart of the message than a typical real estate coach clip would.</p>
+        <div class="tips">
+          <div class="tip"><strong>Emotion first</strong>Videos are selected by the feeling and lesson behind the text, not just industry branding.</div>
+          <div class="tip"><strong>Fresh variety</strong>Leadership, resilience, and mindset clips create more range than repeating the same coaches.</div>
+          <div class="tip"><strong>Better alignment</strong>The strongest pairing is the one that deepens the message, even if the speaker is outside real estate.</div>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer-note">Built as a lightweight single-file app for varied, longer motivational texts with more creative video suggestions.</footer>
+  </div>
+
+  <script>
+    const ideaOptions = [
+      { style:'Warm encouragement', title:'Supportive Monday reset', desc:'Best when the team needs calm belief, perspective, and a grounded start to the week.', meta:['Suggested for: Monday kickoff', 'Tone: Warm to confident'] },
+      { style:'Confidence builder', title:'Purpose plus production', desc:'Blends belief with action so the team feels both encouraged and challenged.', meta:['Suggested for: Prospecting focus', 'Tone: Encouraging to driven'] },
+      { style:'Leadership push', title:'Raise-the-standard text', desc:'More direct and firm, ideal when you want the team to lean into discipline and ownership.', meta:['Suggested for: Listing push', 'Tone: Steady to bold'] },
+      { style:'Culture builder', title:'Meaning over pressure', desc:'Centers the team on service, impact, and how they show up for clients and one another.', meta:['Suggested for: Mindset boost', 'Tone: Soft to strong'] }
+    ];
+
+    const videoLibrary = {
+      nurturing: [
+        { title:'Strategies for Building Resilience in Sales', source:'The Sales Leadership Edge', link:'https://www.youtube.com/watch?v=M4Yf6AmrQ6U', note:'A strong match for supportive texts because it focuses on optimism, emotional regulation, and resilience in sales.' },
+        { title:'Powerful Leadership & Sales Motivation Speech', source:'Leadership motivation', link:'https://www.youtube.com/watch?v=duRvox7rgrM', note:'Useful when your message is encouraging and reflective, with a theme of courage and continuing forward.' },
+        { title:'Embracing Change, Curiosity, and Resilience in Sales Leadership', source:'Scale Your Sales Podcast', link:'https://www.youtube.com/watch?v=BjEg63saLEY', note:'Great when the text is about perspective, growth, and staying open while leading well.' }
+      ],
+      balanced: [
+        { title:'The Greatest Lessons in Sales, Leadership, and Resilience', source:'Growing Up B2B', link:'https://www.youtube.com/watch?v=hP2QlP-45tg', note:'Excellent for balanced texts that combine mindset, leadership, culture, and practical wisdom.' },
+        { title:'Mental Resilience in Sales', source:'Mailshake / Shake Sales', link:'https://www.youtube.com/watch?v=VwijRa95hZU', note:'A good fit when your message blends encouragement with staying steady under pressure.' },
+        { title:'Building Sales Resilience', source:'Michael Licenblat', link:'https://www.youtube.com/watch?v=oH46ISF5IK8', note:'Best when the text is about bouncing back, staying pressure-proof, and staying in motion.' }
+      ],
+      confident: [
+        { title:'Sales Leadership Mindset: Mental Toughness, Resilience, and Confidence', source:'Extreme Sales Leadership', link:'https://www.youtube.com/watch?v=dgw0pJMabn4', note:'Strong fit for confident messages about leadership under pressure and bringing certainty to the team.' },
+        { title:'Sales Resilience Build a Winning Mindset', source:'Bert Grogor', link:'https://www.youtube.com/watch?v=XqPZaklTRo4', note:'Useful when the text emphasizes adaptability, mindset, teamwork, and high performance.' },
+        { title:'The Greatest Lessons in Sales, Leadership, and Resilience', source:'Growing Up B2B', link:'https://www.youtube.com/watch?v=hP2QlP-45tg', note:'A broader confidence-building choice when you want authority without sounding overly harsh.' }
+      ],
+      strong: [
+        { title:'Sales Leadership Mindset: Mental Toughness, Resilience, and Confidence', source:'Extreme Sales Leadership', link:'https://www.youtube.com/watch?v=dgw0pJMabn4', note:'Best for strong accountability texts because it centers on mental toughness, carrying pressure, and leading with strength.' },
+        { title:'IGNITE YOUR NEXT SALES KICKOFF WITH TOP SALES', source:'Chad Foster', link:'https://www.youtube.com/watch?v=NWIqBPQ_PWs', note:'A high-energy choice when the message is meant to challenge the team and raise standards.' },
+        { title:'Building Sales Resilience', source:'Michael Licenblat', link:'https://www.youtube.com/watch?v=oH46ISF5IK8', note:'Useful when your stronger message is really about perseverance, bounce-back, and pressure-proof discipline.' }
+      ]
+    };
+
+    const baseSets = {
+      nurturing: {
+        opener: ['Good morning, team. As we step into a new week, remember that your presence, your consistency, and your care for people truly matter.','New week, fresh grace, and fresh opportunity. You do not have to be perfect today, but you do need to be present, focused, and willing.','Start this morning with calm confidence. The way you show up today can shape someone else\'s next chapter in a meaningful way.','Before the pace of the day picks up, take one moment to remember that your work carries influence far beyond contracts and closings.'],
+        middle: { prospecting:['Every conversation you start has the potential to open a door, create trust, and remind someone that the right guide is already in their corner.','Even a simple outreach today can become the moment that reassures someone, restores hope, or starts a relationship that grows over time.'], listings:['Every listing conversation carries more than numbers. It carries timing, emotion, trust, and the privilege of helping someone make an important move.','Behind every listing opportunity is a family, a decision, and a season of change that deserves patience, wisdom, and care.'], service:['The care you show clients this week will speak louder than any marketing piece because people never forget how you made them feel during a big life decision.','Service is one of the clearest ways to stand apart, because excellence is often felt before it is ever described.'], discipline:['Quiet consistency is still powerful. The habits you honor today are building the business, confidence, and reputation you want tomorrow.','The steady work that nobody applauds in the moment often becomes the very thing that changes everything later.'] },
+        expansion: ['There is no wasted day when you lead with integrity, communicate with care, and stay faithful to the work in front of you.','You are not just building a pipeline. You are building trust, credibility, resilience, and a business that can support the life you want.','Let today remind you that meaningful momentum often begins quietly, then grows because someone refused to stop showing up.'],
+        close: ['Take the next right step, stay connected to your purpose, and trust that small faithful actions create real momentum.','Lead with heart, stay anchored in service, and let this Monday become the foundation for a strong week.','You do not need to force the week. You need to faithfully show up, and that will carry more weight than you realize.','Keep moving with steadiness, because calm confidence often outlasts loud pressure.']
+      },
+      balanced: {
+        opener: ['Monday is here, and with it comes a new scoreboard, a new chance to lead, and a new opportunity to decide who we will be this week.','Fresh week, fresh perspective, and fresh momentum. What matters most now is not last week’s result, but the standard we choose to bring into today.','How we begin today will shape the tone of the week. This is our chance to move with intention instead of reacting to whatever comes at us.','This morning is another opportunity to reset the pace, sharpen the focus, and make sure our actions line up with the goals we say matter.'],
+        middle: { prospecting:['The agents who create conversations create opportunities, and the agents who follow up with purpose are the ones who stay in position for growth.','Prospecting is not just an activity count. It is one of the clearest ways to create possibility before the market hands it to you.'], listings:['Listings do not usually come from hope alone. They come from preparation, confidence, courage, and conversations that make people feel safe enough to trust you.','Strong listing momentum is usually built one relationship, one follow-up, and one prepared conversation at a time.'], service:['Excellent service is not extra in this business. It is the strategy, because the way you serve people today becomes the story they tell about you tomorrow.','When clients feel well-led, well-informed, and well-cared-for, growth naturally follows trust.'], discipline:['Your standards, your schedule, and your willingness to do the work when it is not exciting will shape your results more than motivation ever can.','The strongest weeks are often built by ordinary disciplined decisions repeated without drama.'] },
+        expansion: ['This business rewards the people who can hold belief and action at the same time, refusing to drift while still staying grounded.','There is power in a team that protects its mindset, honors its commitments, and keeps moving even before the payoff becomes visible.','Progress rarely looks glamorous in the middle of the process, but that does not make it any less valuable or real.'],
+        close: ['Let’s stack a few early wins, protect our energy, and move into the week with both discipline and belief.','Momentum rarely arrives all at once. It is built through one strong action, one quality conversation, and one kept promise at a time.','Let today be a reminder that meaningful progress starts with the first brave and focused move.','Stay steady, stay intentional, and let the week respond to your effort.']
+      },
+      confident: {
+        opener: ['Team, this is a good day to remember who you are. You bring value, leadership, and clarity into moments that matter deeply to clients.','Show up today with confidence and professionalism. The market may shift, but your preparation, attitude, and follow-through still give you an edge.','Walk into this day knowing you are not chasing approval. You are showing up ready to solve problems, create trust, and lead people well.','Today is a strong day to act like the professional you already are, not the version of yourself that waits for perfect conditions.'],
+        middle: { prospecting:['Conversations create contracts, and confidence creates conversations. When you lead with certainty and curiosity, opportunities start to move toward you.','The willingness to initiate, follow up, and stay engaged is often what separates visible agents from trusted advisors.'], listings:['When you know your value and communicate it clearly, sellers feel the difference. Strong preparation and clear confidence still win in this business.','Preparation changes the room, because certainty is contagious when it is backed by real competence.'], service:['Clients remember the agent who brings calm, direction, and consistency. Your ability to lead with care is one of your strongest competitive advantages.','Professionalism is felt in the details, and those details build trust faster than noise ever will.'], discipline:['Discipline is not punishment. It is proof that you believe your future is worth protecting, building, and fighting for every single day.','The habits you keep are evidence of what you expect from yourself, and expectations shape outcomes.'] },
+        expansion: ['There is something powerful about a person who knows their value, respects their craft, and still stays humble enough to do the work well.','Confidence grows strongest when it is built on preparation, repetition, and the quiet decision to keep showing up with excellence.','Your business does not need a different version of you today. It needs the strongest and most focused version of the one already here.'],
+        close: ['Make the calls, ask the better questions, and trust the work to create its own momentum.','Lead today with conviction, back it up with action, and let the market feel the strength of your standard.','You already have what you need to make today productive. Now go put that belief into motion.','Step in with clarity, stay in motion, and let confidence be visible through action.']
+      },
+      strong: {
+        opener: ['Momentum is earned, not handed out, and this week will reward the people who decide to move before they feel fully ready.','This is not the week to drift. This is the week to raise the standard, protect your focus, and lead your business with intention.','Extraordinary results rarely come from ordinary effort. If we want more, we must show up differently and do the work that others avoid.','Today is a chance to be more deliberate, more disciplined, and more honest about what kind of business we are building.'],
+        middle: { prospecting:['If you want more closings, earn more conversations. The phone, the follow-up, and the willingness to reach out are still some of the fastest paths to opportunity.','Opportunity usually favors the agent who acts first, follows through longer, and stays productive when others get distracted.'], listings:['Listings are earned through repetition, bold follow-up, strong skill, and the decision to keep moving even when the answer is not immediate.','High production is rarely mysterious. It is usually the visible result of consistent standards practiced without excuse.'], service:['Service is not just being nice. It is speed, ownership, professionalism, and doing exactly what you said you would do when it matters most.','Strong service builds reputation, and strong reputation compounds into trust, referrals, and future business.'], discipline:['Your habits are either building the future you talk about or quietly delaying it. The standard you keep today is shaping everything that comes next.','The gap between where you are and where you want to be often gets closed by discipline long before motivation catches up.'] },
+        expansion: ['Pressure does not have to intimidate you when your habits are strong, your focus is clear, and your priorities are in order.','You do not need perfect conditions to create a productive day. You need ownership, urgency, and the willingness to follow through.','The people who win in the long run are often the ones who stay steady under pressure and keep acting when the results are still forming.'],
+        close: ['Raise the standard, own the day, and let your actions prove what kind of week this is going to be.','You can do hard things, and you do not need perfect conditions to produce a powerful day.','Go win the day on purpose, because the business you want is built by the actions you choose right now.','Protect your focus, honor your commitments, and let discipline carry the weight today.']
+      }
+    };
+
+    const styles=['Tom Ferry style','Brian Buffini style','Icenhower style','Dave Ramsey style','Mike Ferry style'];
+    const ideaList=document.getElementById('ideaList'); const textList=document.getElementById('textList'); const textPreview=document.getElementById('textPreview'); const videoList=document.getElementById('videoList'); const toneSelect=document.getElementById('toneSelect'); const focusSelect=document.getElementById('focusSelect'); const teamNameInput=document.getElementById('teamName'); const tonePreset=document.getElementById('tonePreset'); const bestUsePreset=document.getElementById('bestUsePreset'); const toneRangeValue=document.getElementById('toneRangeValue'); const bestUseValue=document.getElementById('bestUseValue');
+    let selectedText='';
+
+    function renderIdeas(){ideaList.innerHTML=''; ideaOptions.forEach(item=>{const card=document.createElement('article'); card.className='idea'; card.innerHTML=`<div class="tag">${item.style}</div><div class="idea-title">${item.title}</div><p class="muted">${item.desc}</p><div class="idea-meta">${item.meta.map(x=>`<span>${x}</span>`).join('')}</div>`; ideaList.appendChild(card);});}
+    function updatePresets(){const toneMap={'soft-strong':'Soft → Strong','warm-confident':'Warm → Confident','steady-bold':'Steady → Bold','encouraging-driven':'Encouraging → Driven'}; const useMap={'monday-kickoff':'Monday kickoff','midweek-reset':'Midweek reset','listing-push':'Listing push','prospecting-focus':'Prospecting focus','mindset-boost':'Mindset boost'}; toneRangeValue.textContent=toneMap[tonePreset.value]; bestUseValue.textContent=useMap[bestUsePreset.value];}
+    function renderVideos(){const tone=toneSelect.value; const videos=videoLibrary[tone]; videoList.innerHTML=''; videos.forEach(video=>{const card=document.createElement('article'); card.className='video-card'; card.innerHTML=`<div class="tag">${video.source}</div><div class="video-title">${video.title}</div><p class="muted">${video.note}</p><div class="video-meta"><a href="${video.link}" target="_blank" rel="noopener noreferrer">Open video</a></div>`; videoList.appendChild(card);});}
+    function normalizeText(text){return text.toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();}
+    function wordOverlapScore(a,b){const setA=new Set(normalizeText(a).split(' ')); const setB=new Set(normalizeText(b).split(' ')); let overlap=0; setA.forEach(word=>{if(setB.has(word)) overlap++;}); return overlap / Math.max(setA.size,setB.size,1);}
+    function buildMessage(tone,focus,team,i){const data=baseSets[tone]; const opener=data.opener[i % data.opener.length]; const middle=data.middle[focus][i % data.middle[focus].length]; const expansion=data.expansion[i % data.expansion.length]; const close=data.close[i % data.close.length]; const anglePhrases=['Remember that every strong week begins with one intentional decision, not one lucky break.','The effort you invest now has a way of paying you back later in confidence, trust, and momentum.','People are watching how you lead, how you communicate, and how you carry yourself when it counts.','There is real power in showing up with belief before the visible result ever arrives.','What feels small this morning may be the exact thing that creates the breakthrough you have been working toward.']; const actionPhrases={prospecting:['Start with a real conversation, then keep the rhythm going until momentum has a chance to find you.','Reach out with intention, follow up with care, and let consistency do what pressure cannot do alone.'],listings:['Prepare well, communicate clearly, and trust that strong listing opportunities are earned through steady leadership.','Have the brave conversation, bring the value, and keep showing up like the trusted professional you are.'],service:['Serve thoroughly, communicate early, and make people feel supported before they ever have to ask.','Choose excellence in the details today, because those details often become the reason people refer you tomorrow.'],discipline:['Honor the calendar, protect the standard, and let your habits carry you further than emotion ever could.','Do the work that matters first, and let discipline create the confidence that follows action.']}; const action=actionPhrases[focus][i % actionPhrases[focus].length]; return `${opener} ${team}, ${middle} ${expansion} ${anglePhrases[i % anglePhrases.length]} ${action} ${close}`;}
+    function generateUniqueTexts(){const tone=toneSelect.value; const focus=focusSelect.value; const team=teamNameInput.value.trim() || 'Smith Real Estate Group'; const texts=[]; let attempts=0; while(texts.length<5 && attempts<40){const candidate=buildMessage(tone,focus,team,attempts); const tooSimilar=texts.some(existing=>wordOverlapScore(existing,candidate)>0.72 || normalizeText(existing)===normalizeText(candidate)); if(!tooSimilar){texts.push(candidate);} attempts++;} return texts;}
+    function generateTexts(){const texts=generateUniqueTexts(); textList.innerHTML=''; texts.forEach((msg,i)=>{const card=document.createElement('article'); card.className='text-card'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-pressed','false'); card.innerHTML=`<div class="badge">Option ${i+1}</div><div class="text-title">${styles[i]}</div><p>${msg}</p>`; card.addEventListener('click',()=>selectText(msg,i+1)); card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); selectText(msg,i+1);}}); textList.appendChild(card);}); if(texts[0]) selectText(texts[0],1); renderVideos();}
+    function selectText(msg,num){selectedText=msg; textPreview.value=`Selected text ${num}\n\n${msg}\n\nTexting tip: This version matches videos to the emotional message behind the text, so you can pair it with something more inspiring than a standard industry clip.`; [...document.querySelectorAll('.text-card')].forEach((card,idx)=>card.setAttribute('aria-pressed', idx===num-1 ? 'true' : 'false'));}
+    document.getElementById('generateBtn').addEventListener('click',generateTexts); document.getElementById('copyBtn').addEventListener('click',async()=>{if(!selectedText) return; try{await navigator.clipboard.writeText(selectedText); textPreview.value+='\n\nCopied to clipboard.';}catch{textPreview.value+='\n\nClipboard copy is blocked in this browser view. Manually copy from this box.';}}); tonePreset.addEventListener('change',updatePresets); bestUsePreset.addEventListener('change',updatePresets); toneSelect.addEventListener('change',generateTexts); focusSelect.addEventListener('change',generateTexts);
+    (function(){const btn=document.querySelector('[data-theme-toggle]'); const root=document.documentElement; let theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'; function renderIcon(){btn.innerHTML=theme==='dark'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';} root.setAttribute('data-theme',theme); renderIcon(); btn.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark'; root.setAttribute('data-theme',theme); renderIcon();});})();
+    renderIdeas(); updatePresets(); generateTexts();
+  </script>
+</body>
+</html>
